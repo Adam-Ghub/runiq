@@ -3,24 +3,30 @@
 import { useState, useRef, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Container from "../components/Container";
+import Heading from "../components/Heading";
+import { useLang } from "../components/LanguageProvider";
+import { useTranslation } from "@/app/lib/translations";
 
 const CalculatorPage = dynamic(() => import("./_components/Calculator"), {
   ssr: true,
   loading: () => <div className="w-full max-w-xl h-[400px] bg-foreground rounded-3xl animate-pulse" />
 });
 
-const ZonesLoadingPlaceholder = () => (
-  <div className="py-20 text-center text-gray animate-pulse" role="status" aria-live="polite">
-    Načítám zóny…
+const ZonesLoadingPlaceholder = ({ loadingText }: { loadingText: string }) => (
+  <div className="py-20 text-center text-gray animate-pulse font-medium" role="status" aria-live="polite">
+    {loadingText}
   </div>
 );
 
 const Zones = dynamic(() => import("./_components/Zones"), {
   ssr: false,
-  loading: () => <ZonesLoadingPlaceholder />,
+  loading: () => <div className="py-20 text-center text-gray animate-pulse font-medium">...</div>,
 });
 
 export default function TepoveZonyClient() {
+  const { lang } = useLang();
+  const tr = useTranslation(lang);
+
   const [age, setAge] = useState("25");
   const [restingHR, setRestingHR] = useState("60");
   const [isMaxHREnabled, setIsMaxHREnabled] = useState(false);
@@ -77,6 +83,16 @@ export default function TepoveZonyClient() {
 
   return (
     <>
+      <section className="pt-12 pb-6 md:pt-20 lg:pt-32">
+        <Container className="flex flex-col items-center justify-center w-full">
+          <Heading
+            title={tr.hrPage.title}
+            titleHighlight={tr.hrPage.highlight}
+            description={tr.hrPage.description}
+          />
+        </Container>
+      </section>
+
       <section className="flex items-center justify-center relative pb-12 md:pb-20">
         <Container className="flex flex-col items-center justify-center w-full">
           <CalculatorPage 
@@ -94,7 +110,7 @@ export default function TepoveZonyClient() {
       </section>
 
       <div ref={resultsRef} className="scroll-mt-10">
-        <section className="py-12 md:py-20 border-t border-gray/5 bg-white/50">
+        <section className="py-12 md:py-20 bg-foreground">
           <div ref={zonesTriggerRef}>
             {shouldLoadZones ? (
               <Zones 
@@ -104,7 +120,7 @@ export default function TepoveZonyClient() {
                 maxHROverride={calculatedData.maxHRInput}
               />
             ) : (
-              <ZonesLoadingPlaceholder />
+              <ZonesLoadingPlaceholder loadingText={tr.zones.loading} />
             )}
           </div>
         </section>

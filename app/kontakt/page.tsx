@@ -21,14 +21,6 @@ export default function Page() {
     <main className="bg-background">
       <section className="py-20">
         <Container className='flex items-center flex-col'>
-          <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold text-black mb-4">
-              Napište nám zprávu
-            </h1>
-            <p className="text-gray text-base max-md:text-lg">
-              Máte dotaz ohledně běhání, tepových zón nebo výběru běžeckých bot? Neváhejte nás kontaktovat.
-            </p>
-          </div>
           <Contact />
         </Container>
       </section>

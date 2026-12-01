@@ -5,8 +5,21 @@ import { AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import HeroSlide from './HeroSlide';
 import { slides } from './data';
+import { useLang } from '@/app/components/LanguageProvider';
+import { useTranslation } from '@/app/lib/translations';
 
 export default function HeroCarousel() {
+  const { lang } = useLang();
+  const tr = useTranslation(lang);
+
+  const localizedSlides = slides.map((slide, index) => ({
+    ...slide,
+    title: tr.hero.slides[index]?.title || slide.title,
+    titleHighlight: tr.hero.slides[index]?.titleHighlight || slide.titleHighlight,
+    description: tr.hero.slides[index]?.description || slide.description,
+    ctaText: tr.hero.slides[index]?.ctaText || slide.ctaText,
+  }));
+
   const [[current, direction], setCurrent] = useState([0, 0]);
   const [hasInteracted, setHasInteracted] = useState(false);
 
@@ -14,11 +27,11 @@ export default function HeroCarousel() {
     (newDirection: number) => {
       setHasInteracted(true);
       setCurrent(([prev]) => {
-        const next = (prev + newDirection + slides.length) % slides.length;
+        const next = (prev + newDirection + localizedSlides.length) % localizedSlides.length;
         return [next, newDirection];
       });
     },
-    []
+    [localizedSlides.length]
   );
 
   // Auto-advance every 6 seconds
@@ -29,14 +42,14 @@ export default function HeroCarousel() {
 
   // Preload next slide image
   useEffect(() => {
-    const nextIndex = (current + 1) % slides.length;
+    const nextIndex = (current + 1) % localizedSlides.length;
     const img = new Image();
-    img.src = slides[nextIndex].image;
+    img.src = localizedSlides[nextIndex].image;
 
     // Also preload the mobile variant
     const mobileImg = new Image();
-    mobileImg.src = slides[nextIndex].mobileImage;
-  }, [current]);
+    mobileImg.src = localizedSlides[nextIndex].mobileImage;
+  }, [current, localizedSlides]);
 
   const goTo = (index: number) => {
     setHasInteracted(true);
@@ -52,8 +65,8 @@ export default function HeroCarousel() {
       {/* Slides */}
       <AnimatePresence initial={false} custom={direction}>
         <HeroSlide
-          key={slides[current].id}
-          slide={slides[current]}
+          key={localizedSlides[current].id}
+          slide={localizedSlides[current]}
           direction={direction}
           isFirst={!hasInteracted && current === 0}
         />
@@ -77,9 +90,9 @@ export default function HeroCarousel() {
         <ChevronRight className="w-6 h-6 max-sm:w-5 max-sm:h-5" strokeWidth={2.5} />
       </button>
 
-        {/* Pagination dots */}
+      {/* Pagination dots */}
       <div className="absolute bottom-8 max-sm:bottom-5 left-1/2 -translate-x-1/2 z-10 flex gap-2.5">
-        {slides.map((slide, index) => (
+        {localizedSlides.map((slide, index) => (
           <button
             key={slide.id}
             onClick={() => goTo(index)}

@@ -11,7 +11,7 @@ export default function StatCard({ value, label, description, Icon }: StatCardPr
   return (
     <div className="flex flex-col items-center text-center p-4">
       {/* Ikona v jemném modrém boxu */}
-      <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-3">
+      <div className="w-14 h-14 bg-blue/10 dark:bg-blue/15 rounded-2xl flex items-center justify-center mb-3">
         <Icon className="w-7 h-7 text-blue" />
       </div>
 

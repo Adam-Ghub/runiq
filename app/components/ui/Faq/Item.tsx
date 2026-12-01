@@ -11,7 +11,7 @@ export default function Item({ question, answer }: ItemProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden mb-4 shadow-sm">
+    <div className="bg-foreground border border-black/6 dark:border-white/6 rounded-2xl overflow-hidden mb-4 shadow-sm">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full flex items-center justify-between p-6 text-left hover:cursor-pointer transition-colors"

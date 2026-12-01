@@ -11,8 +11,8 @@ interface CardProps {
 
 export default function Card({ title, description, linkText, linkHref, Icon }: CardProps) {
   return (
-    <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-50 flex flex-col h-full hover:shadow-md transition-shadow">
-      <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6">
+    <div className="bg-foreground p-8 rounded-[2rem] shadow-sm border border-black/5 dark:border-white/5 flex flex-col h-full hover:shadow-md dark:hover:shadow-none dark:hover:border-white/10 transition-all">
+      <div className="w-12 h-12 bg-blue/10 rounded-xl flex items-center justify-center mb-6">
         <Icon className="w-6 h-6 text-blue" strokeWidth={2.5} />
       </div>
 

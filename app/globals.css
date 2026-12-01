@@ -8,11 +8,20 @@
   --blue-text: #0060E6;
 }
 
+/* Dark mode overrides – applied when <html> has the .dark class */
+.dark {
+  --background: #111318;
+  --foreground: #1c1f27;
+  --black-text: #ced2db;   /* slightly dimmer than #e8eaf0 – still readable, not harsh */
+  --gray-text: #8b95a8;
+  --blue-text: #0060E6;    /* same blue as light mode for full consistency */
+}
+
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-black: var(--black-text);
-  --color-gray: var(--gray-text);;
+  --color-gray: var(--gray-text);
   --color-blue: var(--blue-text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -23,5 +32,7 @@
     font-family: var(--font-geist-sans), ui-sans-serif, system-ui;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: var(--background);
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }

@@ -56,8 +56,8 @@ export default function HeroSlide({ slide, direction, isFirst }: HeroSlideProps)
         />
       </picture>
 
-      {/* Dark gradient overlay */}
-      <div className="absolute inset-0 bg-black/50" />
+      {/* Subtle gradient at bottom for text contrast only */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
       {/* Content */}
       <div className="relative h-full flex items-center justify-center">
@@ -66,7 +66,7 @@ export default function HeroSlide({ slide, direction, isFirst }: HeroSlideProps)
             initial={isFirst ? false : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="max-w-2xl w-full p-8 max-sm:p-6 rounded-3xl bg-black/20 backdrop-blur-md border border-white/15 text-center"
+            className="max-w-2xl w-full p-8 max-sm:p-6 rounded-3xl bg-blue/10 backdrop-blur-md border border-blue/20 text-center"
           >
             <h1 className="text-5xl max-lg:text-4xl max-sm:text-3xl font-extrabold text-white tracking-tight leading-[1.15]">
               {slide.title}
